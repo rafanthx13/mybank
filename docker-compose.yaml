@@ -1,0 +1,22 @@
+services:
+
+  postgres:
+    image: postgres:17
+
+    container_name: orion-bank-postgres
+
+    environment:
+      POSTGRES_DB: bank
+      POSTGRES_USER: bankuser
+      POSTGRES_PASSWORD: bankpass
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
